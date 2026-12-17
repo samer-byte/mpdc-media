@@ -56,7 +56,7 @@
   var PHONE = "+17712136543", PHONE_TXT = "(771) 213-6543";   /* texts and calls both go to the table line. Juice 11/14, after the carriers approved texting */
   var LINE = "+17712136543", LINE_TXT = "(771) 213-6543";   /* table line: AI booking assistant, calls and texts */
   var GROUP = "https://posh.vip/g/more-parties-dc";
-  var APP_WEB = "https://app.morepartiesdc.com", APP_STORE = "https://apps.apple.com/us/app/more-parties-dc/id6812600981";
+  var APP_WEB = "https://app.morepartiesdc.com", APP_STORE = "https://apps.apple.com/us/app/more-parties-dc/id6812600981", APP_PLAY = "https://play.google.com/store/apps/details?id=com.morepartiesdc.app";
   var mm = function (q) { return !!(window.matchMedia && matchMedia(q).matches); };
   var RM = mm("(prefers-reduced-motion: reduce)"), MOBILE = mm("(max-width: 767px)");
   var SAVE_DATA = !!(navigator.connection && navigator.connection.saveData);
@@ -569,8 +569,8 @@
     + '<div><h3>Arrive on time</h3><p>Tables not claimed by 12:30am can be released. Prices change on holidays and hosted nights. Your confirmation text has the final price.</p></div></div>'
     + '<div class="mpdc-actions"><a class="mpdc-btn" href="/table-reservation">See the floor maps</a><a class="mpdc-btn mpdc-btn--ghost" href="' + SMS + '">Text ' + PHONE_TXT + '</a><a class="mpdc-link" href="tel:' + LINE + '">Or call the same number, any hour</a></div>'
     + '<p class="mpdc-fine">Deposits are non-refundable. All nights 21+. Fashionable attire — no slides or athletic wear.</p>'
-    + '<div class="mpdc-app"><div><h3>The More Parties app</h3><p>Request a table, RSVP and keep your nights in one place. Same tables, same prices as this site.</p></div>'
-    + '<div class="mpdc-actions"><a class="mpdc-btn mpdc-btn--ghost" href="' + APP_STORE + '">Get it for iPhone</a><a class="mpdc-link" href="' + APP_WEB + '">Open in your browser</a></div></div>'
+    + '<div class="mpdc-app"><div><h3>The More Parties app</h3><p>Book and pay for a table, RSVP and keep your nights in one place. Same tables, same prices as this site.</p></div>'
+    + '<div class="mpdc-actions"><a class="mpdc-btn mpdc-btn--ghost" href="' + APP_STORE + '">Get it for iPhone</a><a class="mpdc-btn mpdc-btn--ghost" href="' + APP_PLAY + '">Get it for Android</a><a class="mpdc-link" href="' + APP_WEB + '">Open in your browser</a></div></div>'
     + '</div></section>'
     + (upcomingSpecials ? '<section class="mpdc-info mpdc-info--alt" id="coming-up" aria-labelledby="mpdc-h3"><div class="mpdc-wrap">'
     + '<h2 id="mpdc-h3">Coming up.</h2><p class="mpdc-sub">Specials on top of the weekly nights.</p>'
