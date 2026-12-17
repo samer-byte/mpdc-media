@@ -66,6 +66,16 @@
   /* where the visitor came from: links we hand out end ?src=<label> (ig, linktree, ads, text …). It rides in the text message
      ("Ref: ig.") so whoever answers can see which channel sent the table, and on the pixel's Lead event. */
   var SRC = (function () { try { var m = /[?&](?:src|utm_source)=([a-z0-9_-]{1,24})(?:&|$)/i.exec(location.search); if (m) sessionStorage.setItem("mpdc_src", m[1].toLowerCase()); return sessionStorage.getItem("mpdc_src") || ""; } catch (e) { return ""; } })();
+  /* links into the app carry src=site, or src=site-<SRC> when the visitor came in with one, so the app can count bookings
+     that started here (R-mpdc-20261217-f3a3; app rule: lowercase letters, digits, - and _, 24 characters at most).
+     Store links can't carry it. */
+  var APP_SRC = ("site" + (SRC ? "-" + SRC.toLowerCase().replace(/[^a-z0-9_-]/g, "") : "")).slice(0, 24);
+  function tagApp(u) {
+    try { var x = new URL(u, location.href); if (x.hostname !== "app.morepartiesdc.com") return u; x.searchParams.set("src", APP_SRC); return x.toString(); } catch (e) { return u; }
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target && e.target.closest && e.target.closest("a[href]"); if (a && /^https:\/\/app\.morepartiesdc\.com(\/|$|\?)/.test(a.href)) a.href = tagApp(a.href);
+  }, true);
   function sms(body) { return "sms:" + PHONE + "?&body=" + encodeURIComponent(body + (SRC ? " Ref: " + SRC + "." : "")); }
   var SMS = sms("Hi — table for ___ people on ___ (Fri/Sat/Sun). Name: ___");
   function money(n) { return "$" + Number(n).toLocaleString("en-US"); }
@@ -269,7 +279,7 @@
   })();
 
   window.MPDC = { feed: FEED, base: BASE, media: M, phoneTxt: PHONE_TXT, sms: sms, money: money, esc: esc, el: el, nights: NIGHTS, night: night, upcoming: upcoming, nextNight: nextNight,
-    nightToday: nightToday, nightState: nightState, current: current, fmtDate: fmtDate, appNight: appNight, appWeb: APP_WEB, appStore: APP_STORE, reveal: reveal, spotlight: spotlight, lightbox: lightbox, rm: RM };
+    nightToday: nightToday, nightState: nightState, current: current, fmtDate: fmtDate, appNight: appNight, appWeb: APP_WEB, tagApp: tagApp, appStore: APP_STORE, reveal: reveal, spotlight: spotlight, lightbox: lightbox, rm: RM };
 
   var path = location.pathname.replace(/\/$/, "") || "/";
   var isHome = document.body.classList.contains("homepage") || path === "/" || path === "/home";
