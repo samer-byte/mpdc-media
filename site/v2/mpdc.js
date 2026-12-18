@@ -258,7 +258,8 @@
   }
 
   /* Meta pixel (off unless the feed carries an id: feed/notes.json "pixel"). PageView on every page, and one Lead per
-     booking action: content_name "table" = text for a table, pay a table deposit, or request a table in the app;
+     booking action: content_name "table" = text for a table, pay a table deposit, or book a table in the app (any
+     app link with book=1, and a later date picked on the floor map); "call" = a tap on a phone number;
      "rsvp" = any other tap out to Posh. Fired on tap, before the browser leaves. */
   (function pixel() {
     if (!FEED.pixel) return;
@@ -271,7 +272,8 @@
         var h = a.getAttribute("href"), kind = null, how = "";
         if (/^sms:/.test(h)) { kind = "table"; how = "text"; }
         else if (/posh\.vip\/e\/[^?#]*(deposit|section-fee)/.test(h)) { kind = "table"; how = "posh deposit"; }
-        else if (/app\.morepartiesdc\.com/.test(h) && a.closest(".mpdc-fd")) { kind = "table"; how = "app"; }
+        else if (/app\.morepartiesdc\.com/.test(h) && (a.closest(".mpdc-fd") || /[?&]book=1/.test(h))) { kind = "table"; how = "app"; }
+        else if (/^tel:/.test(h)) { kind = "call"; how = "phone"; }
         else if (/posh\.vip\/(e|g)\//.test(h)) { kind = "rsvp"; how = "posh"; }
         if (kind) window.fbq("track", "Lead", SRC ? { content_name: kind, content_category: how, source: SRC } : { content_name: kind, content_category: how });
       }, true);
@@ -536,7 +538,7 @@
   function recapWeekend(r) { return addDays(r.night_date || r.dir, -(RORD[r.night_key] || 0)); }
   var liveRecaps = (FEED.recaps || []).filter(function (r) { return r.until >= tonight; }).sort(function (a, b) {
     var wa = recapWeekend(a), wb = recapWeekend(b), ka = RORD[a.night_key] || 0, kb = RORD[b.night_key] || 0;
-    return ka !== kb ? ka - kb : wa < wb ? 1 : wa > wb ? -1 : 0;
+    return wa !== wb ? (wa < wb ? 1 : -1) : ka - kb;
   });
   var recapHtml = liveRecaps.map(function (r) {
     var dir = R + r.dir + "/";
