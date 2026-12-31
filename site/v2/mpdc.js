@@ -470,7 +470,18 @@
     var c = current(); if (!c) return;
     var a = document.createElement("a"); a.className = "mpdc-strip"; a.id = "mpdc-strip"; a.href = c.nx.url;
     a.innerHTML = '<i class="mpdc-dot"></i><span class="mpdc-strip-what"></span><span class="mpdc-strip-msg"></span><span class="mpdc-strip-cta">RSVP free</span>';
+    /* a one-night special (New Year's Eve) is not a Friday, Saturday or Sunday: on its night it leads, not "Tomorrow · Rosebar" */
+    function specialTonight(now) { var t = nightToday(now); return (FEED.specials || []).filter(function (e) { return e.ends === t; })[0]; }
     function draw(now) {
+      var sp = specialTonight(now);
+      if (sp) {
+        a.href = sp.url;
+        a.querySelector(".mpdc-strip-cta").textContent = sp.cta || "RSVP";
+        a.querySelector(".mpdc-dot").classList.add("on");
+        a.querySelector(".mpdc-strip-what").textContent = "Tonight · " + sp.name;
+        a.querySelector(".mpdc-strip-msg").textContent = String(sp.when || "").split(" · ").filter(function (x) { return /^21\+$/.test(x) || /\d ?[AP]M to /i.test(x) && !/bar/i.test(x); }).join(" · ");
+        return;
+      }
       var cur = current(now); if (!cur) { a.hidden = true; return; }
       var free = freeOn(cur.nx), stt = nightState(cur.n, cur.nx.date, now, !free).s, live = stt !== "pre";
       a.href = stt === "on" ? SMS : cur.nx.url;
